@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "localized_commands",
+	"version": "${version}",
+	"name": "本地化指令",
+	"description": "在聊天栏输入 / 加中文或英文（例如 /给 10个钻石剑、/gimme a stack of diamonds）就会自动变成对应的 Minecraft 指令，说法接近就能听懂。Type Chinese or English after / in chat and it becomes the real Minecraft command.",
+	"authors": [
+		"orangeball"
+	],
+	"contact": {
+		"homepage": "https://github.com/ggggggg311/localized-commands",
+		"sources": "https://github.com/ggggggg311/localized-commands",
+		"issues": "https://github.com/ggggggg311/localized-commands/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/localized_commands/icon.png",
+	"environment": "client",
+	"mixins": [
+		"localized_commands.mixins.json"
+	],
+	"entrypoints": {
+		"client": [
+			"net.zhcmd.ZhCommandClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
