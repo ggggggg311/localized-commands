@@ -16,6 +16,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.Item;
@@ -112,6 +113,14 @@ public class ChineseCommandsClientGameTest implements FabricClientGameTest {
 			expect(countItems(sp, Items.DIAMOND) == 64,
 					"英文 gimme a stack of diamonds 应该给 64 个钻石，实际 " + countItems(sp, Items.DIAMOND));
 			context.takeScreenshot("04e-english");
+
+			send(context, "/打开死亡不掉落", "05-gamerule");
+			expect(sp.getServer().computeOnServer(server -> server.getGameRules().get(GameRules.KEEP_INVENTORY)),
+					"「打开死亡不掉落」应该把 keepInventory 打开");
+
+			send(context, "/关闭死亡不掉落", null);
+			expect(!sp.getServer().computeOnServer(server -> server.getGameRules().get(GameRules.KEEP_INVENTORY)),
+					"「关闭死亡不掉落」应该把 keepInventory 关掉");
 
 			type(context, "/give @s not_a_real_item");
 			context.waitTicks(5);

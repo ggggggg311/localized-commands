@@ -108,6 +108,11 @@ public final class Translator {
 					"会什么", "能做什么", "能干什么", "有哪些指令", "help"), words(), words(), 100),
 			new Rule("seed", words("种子", "seed"), words(), words(), 95),
 			new Rule("difficulty", words("难度"), words("和平", "简单", "普通", "困难"), words(), 90),
+			new Rule("gamerule", words("死亡不掉落", "死亡不掉", "死了不掉", "不掉落", "不掉东西", "不掉物品",
+					"保持物品", "保住物品", "物品不掉", "不掉经验", "刷怪", "生怪", "怪物生成", "苦力怕破坏",
+					"生物破坏", "昼夜交替", "自然回血", "自然恢复", "火蔓延", "火焰蔓延",
+					"天气循环"),
+					words("打开", "开启", "关掉", "关闭", "取消", "设置", "允许", "禁止"), words(), 88),
 			new Rule("weather", words("天气", "下雨", "下雪", "打雷", "雷雨", "雷暴", "晴天", "放晴", "别下",
 				"停了", "雨停了", "停雨"),
 					words("雨", "雪", "雷", "晴"), words(), 85),
@@ -202,6 +207,16 @@ public final class Translator {
 			{"iron", "铁"},
 			{"chainmail", "锁链", "锁子甲"},
 			{"leather", "皮革", "皮"}
+	};
+
+	private static final String[][] GAMERULES = {
+			{"keep_inventory", "死亡不掉落", "死亡不掉", "死了不掉", "死亡不掉东西", "不掉落", "不掉物品", "不掉东西",
+					"物品不掉", "保持物品", "保住物品", "死亡保留物品"},
+			{"spawn_mobs", "刷怪", "生怪", "怪物生成", "怪物刷新"},
+			{"mob_griefing", "苦力怕破坏", "苦力怕炸", "生物破坏", "怪物破坏"},
+			{"advance_time", "昼夜交替", "白天黑夜变化"},
+			{"advance_weather", "天气循环", "天气变化"},
+			{"natural_health_regeneration", "自然回血", "自然恢复", "自然回血速度"}
 	};
 
 	private static final String[] SET_WORDS = {"一整套", "整套", "全套", "一套", "一身", "一整套的", "整一套"};
@@ -652,6 +667,7 @@ public final class Translator {
 			case "help" -> Translation.help(help());
 			case "seed" -> Translation.command("seed");
 			case "difficulty" -> difficulty(c);
+			case "gamerule" -> gamerule(c);
 			case "weather" -> weather(c);
 			case "time" -> time(c);
 			case "gamemode" -> gamemode(c);
@@ -685,6 +701,27 @@ public final class Translator {
 			return Translation.fail(Msg.get("zhcmd.msg.ask_difficulty"));
 		}
 		return Translation.command("difficulty " + level);
+	}
+
+	private Translation gamerule(Ctx c) {
+		String id = null;
+		int bestLength = 0;
+		for (String[] row : GAMERULES) {
+			for (int i = 1; i < row.length; i++) {
+				if (row[i].length() > bestLength && c.compact.contains(row[i])) {
+					id = row[0];
+					bestLength = row[i].length();
+				}
+			}
+		}
+		if (id == null) {
+			return Translation.fail(Msg.get("zhcmd.msg.ask_gamerule"));
+		}
+		boolean off = containsAny(c.compact, new String[]{"关闭", "关掉", "关", "取消", "禁用", "禁止", "别", "不要",
+				"false", "off"});
+		boolean on = containsAny(c.compact, new String[]{"打开", "开启", "开", "启用", "允许", "true", "on"});
+		boolean value = on || !off;
+		return Translation.command("gamerule " + id + " " + value);
 	}
 
 	private Translation weather(Ctx c) {

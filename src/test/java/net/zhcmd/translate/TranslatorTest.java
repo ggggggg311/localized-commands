@@ -275,6 +275,17 @@ class TranslatorTest {
 	}
 
 	@Test
+	void gamerulesWork() {
+		assertEquals("gamerule keep_inventory true", run("打开死亡不掉落"));
+		assertEquals("gamerule keep_inventory true", run("开启死亡不掉落"));
+		assertEquals("gamerule keep_inventory false", run("关闭死亡不掉落"));
+		assertEquals("gamerule keep_inventory false", run("取消死亡不掉落"));
+		assertEquals("gamerule keep_inventory true", run("死亡不掉落"));
+		assertEquals("gamerule spawn_mobs false", run("关掉刷怪"));
+		assertEquals("gamerule mob_griefing false", run("禁止苦力怕破坏"));
+	}
+
+	@Test
 	void chineseNumbersWork() {
 		assertEquals(10.0, ChineseNumbers.parse("十"), 0.0001);
 		assertEquals(15.0, ChineseNumbers.parse("十五"), 0.0001);

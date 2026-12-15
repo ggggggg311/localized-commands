@@ -123,6 +123,20 @@ The number after an enchantment is the level, and you can chain several. One typ
 | /种子多少 | /whats the seed | `/seed` |
 | /在这设重生点 | /set my spawn here | `/spawnpoint` |
 
+### 改规则 / Game rules
+
+| 你这么说 | Or say this | 实际执行 / Runs |
+| --- | --- | --- |
+| /打开死亡不掉落 | /keep inventory on | `/gamerule keep_inventory true` |
+| /关闭死亡不掉落 | /turn off keep inventory | `/gamerule keep_inventory false` |
+| /关掉刷怪 | /stop mob spawning | `/gamerule spawn_mobs false` |
+| /禁止苦力怕破坏 | /stop creepers from breaking blocks | `/gamerule mob_griefing false` |
+| /自然回血关掉 | /turn off natural healing | `/gamerule natural_health_regeneration false` |
+| /把昼夜交替停了 | /stop the day night cycle | `/gamerule advance_time false` |
+
+26.4 的规则名换成了小写下划线（`keep_inventory`），原版里敲 `keepInventory` 是不认的，模组按新名字发。  
+26.4 renamed the rules to snake case (`keep_inventory`); the old camelCase name no longer works, and the mod sends the new one.
+
 ### 打怪和加状态 / Combat and status
 
 | 你这么说 | Or say this | 实际执行 / Runs |

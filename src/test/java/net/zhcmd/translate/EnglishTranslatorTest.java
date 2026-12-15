@@ -149,6 +149,14 @@ class EnglishTranslatorTest {
 	}
 
 	@Test
+	void gamerules() {
+		assertEquals("gamerule keep_inventory true", say("turn on keep inventory"));
+		assertEquals("gamerule keep_inventory true", say("keep items on death"));
+		assertEquals("gamerule keep_inventory false", say("turn off keep inventory"));
+		assertEquals("gamerule spawn_mobs false", say("stop mob spawning"));
+	}
+
+	@Test
 	void configAndHelp() {
 		assertEquals("CONFIG|", say("localized off"));
 		assertEquals("CONFIG|", say("turn yourself off"));

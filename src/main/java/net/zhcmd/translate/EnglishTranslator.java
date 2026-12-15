@@ -32,8 +32,26 @@ public final class EnglishTranslator {
 			"thorns", "respiration"
 	};
 
-	private static final String[][] COMMON_LEVELS = {
-			{"sharpness", "5"}, {"smite", "5"}, {"bane_of_arthropods", "5"}, {"efficiency", "5"},
+	private static final String[][] GAMERULES = {
+			{"keep_inventory", "keep inventory", "keep my inventory", "keep items", "keep my items", "keep my stuff",
+					"dont drop", "don't drop", "not drop my items", "keepinventory"},
+			{"spawn_mobs", "mob spawning", "mobs spawning", "spawn mobs", "mobs spawn", "monster spawning"},
+			{"mob_griefing", "creeper griefing", "mob griefing", "griefing", "creepers break"},
+			{"advance_time", "daylight cycle", "day night cycle", "time passing", "time goes by"},
+			{"advance_weather", "weather cycle", "weather changing"},
+			{"natural_health_regeneration", "natural regeneration", "natural healing"}
+	};
+
+	private static boolean containsAny(String text, String[] words) {
+		for (String word : words) {
+			if (text.contains(word)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static final String[][] COMMON_LEVELS = {			{"sharpness", "5"}, {"smite", "5"}, {"bane_of_arthropods", "5"}, {"efficiency", "5"},
 			{"fortune", "3"}, {"unbreaking", "3"}, {"protection", "4"}, {"feather_falling", "4"},
 			{"blast_protection", "4"}, {"fire_protection", "4"}, {"projectile_protection", "4"},
 			{"thorns", "3"}, {"respiration", "3"}, {"depth_strider", "3"}, {"aqua_affinity", "1"},
@@ -1765,6 +1783,10 @@ public final class EnglishTranslator {
 		if (w.containsPhrase("seed")) {
 			return Translation.command("seed");
 		}
+		Translation gamerule = gamerule(w);
+		if (gamerule != null) {
+			return gamerule;
+		}
 		Translation clearInv = clearInventory(w);
 		if (clearInv != null) {
 			return clearInv;
@@ -1846,6 +1868,27 @@ public final class EnglishTranslator {
 		}
 		String who = explicitTarget(w);
 		return Translation.command(who == null ? "clear" : "clear " + who);
+	}
+
+	private Translation gamerule(Words w) {
+		String id = null;
+		int bestLength = 0;
+		for (String[] row : GAMERULES) {
+			for (int i = 1; i < row.length; i++) {
+				if (row[i].length() > bestLength && w.containsPhrase(row[i])) {
+					id = row[0];
+					bestLength = row[i].length();
+				}
+			}
+		}
+		if (id == null) {
+			return null;
+		}
+		boolean off = containsAny(w.lower, new String[]{"off", "disable", "stop", "dont", "don't", "false",
+				"no ", "turn it off"});
+		boolean on = containsAny(w.lower, new String[]{"on ", "enable", "allow", "true", "turn on"});
+		boolean value = on || !off;
+		return Translation.command("gamerule " + id + " " + value);
 	}
 
 	private Translation difficulty(Words w) {
