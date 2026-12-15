@@ -113,6 +113,12 @@ public class ChineseCommandsClientGameTest implements FabricClientGameTest {
 					"英文 gimme a stack of diamonds 应该给 64 个钻石，实际 " + countItems(sp, Items.DIAMOND));
 			context.takeScreenshot("04e-english");
 
+			type(context, "/give @s not_a_real_item");
+			context.waitTicks(5);
+			expect(!commandUsage(context).isEmpty(), "原版指令写错时应该照旧显示红字报错");
+			submit(context, "/give @s not_a_real_item");
+			context.waitTicks(5);
+
 			sp.getServer().runCommand("gamemode creative @a");
 			send(context, "/tp me to 200 70 200", null);
 			context.waitTicks(20);
