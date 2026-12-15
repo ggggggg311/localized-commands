@@ -7,7 +7,6 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.util.FormattedCharSequence;
 import net.zhcmd.ZhCommandClient;
-import net.zhcmd.translate.TextNormalizer;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -42,7 +41,7 @@ abstract class CommandSuggestionsMixin {
 	private static void zhcmd$keepChineseWhite(ParseResults<?> parse, String text, int offset,
 			CallbackInfoReturnable<FormattedCharSequence> cir) {
 		if (ZhCommandClient.isEnabled()
-				&& parse != null && TextNormalizer.hasChinese(parse.getReader().getString())) {
+				&& parse != null && ZhCommandClient.hidesParseError(parse.getReader().getString())) {
 			cir.setReturnValue(null);
 		}
 	}
