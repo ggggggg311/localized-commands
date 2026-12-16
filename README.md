@@ -20,9 +20,9 @@ So every Minecraft newcomer can use commands with ease.
 
 ## 装一下 / Install
 
-装个 Fabric Loader 0.20.1 以上，加上 Fabric API，然后把 `localized-commands-26.4-0.0.1.jar` 丢进 `.minecraft/mods`。
+装个 Fabric Loader 0.20.1 以上，加上 Fabric API，然后把 `localized-commands-26.4-0.0.2.jar` 丢进 `.minecraft/mods`。
 
-Grab Fabric Loader 0.20.1+ and Fabric API, then drop `localized-commands-26.4-0.0.1.jar` into `.minecraft/mods`.
+Grab Fabric Loader 0.20.1+ and Fabric API, then drop `localized-commands-26.4-0.0.2.jar` into `.minecraft/mods`.
 
 进世界敲斜杠就能说话。记不住能说啥就发 `/帮助`，英文客户端发 `/help`。
 
@@ -111,12 +111,12 @@ The number after an enchantment is the level, and you can chain several. One typ
 
 | 你这么说 | Or say this | 实际执行 / Runs |
 | --- | --- | --- |
-| /天黑了改成白天 | /i want it to be day | `/time set day` |
-| /让它变晚上 | /make it night already | `/time set night` |
+| /天黑了改成白天 | /i want it to be day | `/time set 1000` |
+| /让它变晚上 | /make it night already | `/time set 13000` |
 | /下雨吧 | /let it rain | `/weather rain` |
 | /打雷吧 | /make it thunder | `/weather thunder` |
 | /别下了 | /stop the rain | `/weather clear` |
-| /切创造模式 | /put me in creative | `/gamemode creative` |
+| /切创造模式 | /put me in creative | `/gamemode creative @s` |
 | /我要生存模式 | /put me in survival | `/gamemode survival @s` |
 | /给我旁观 | /spectator mode please | `/gamemode spectator @s` |
 | /难度调困难 | /hard mode please | `/difficulty hard` |
@@ -167,6 +167,86 @@ The number after an enchantment is the level, and you can chain several. One typ
 | /天气咋样 | /whats the weather like | 晴、雨、雷 / clear, rain or thunder |
 | /附近有村庄没 | /is there a village around here | 帮你找最近的村庄 / finds the nearest village |
 
+### 建造和占地 / Build
+
+| 你这么说 | Or say this | 实际执行 / Runs |
+| --- | --- | --- |
+| /在 10 64 10 放个钻石块 | /put a diamond block at 10 64 10 | `/setblock 10 64 10 minecraft:diamond_block replace` |
+| /放个火把 | /put a torch here | `/setblock ~ ~ ~ minecraft:torch replace` |
+| /用石头填满 0 64 0 到 10 70 10 | /fill 0 64 0 to 10 70 10 with stone | `/fill 0 64 0 10 70 10 minecraft:stone replace` |
+| /用玻璃铺满 0 64 0 到 10 64 10 空心 | /fill ... hollow | 最后一个词是模式：摧毁 / 保留 / 空心 / 轮廓 / 严格 |
+| /复制 0 64 0 到 5 70 5 到 20 64 20 | /copy 0 64 0 to 5 70 5 to 20 64 20 | `/clone 0 64 0 5 70 5 20 64 20` |
+| /群系 沙漠 0 64 0 到 10 70 10 | /biome desert 0 64 0 to 10 70 10 | `/fillbiome 0 64 0 10 70 10 minecraft:desert` |
+
+### 说话 / Talk
+
+| 你这么说 | Or say this | 实际执行 / Runs |
+| --- | --- | --- |
+| /广播 大家集合 | /broadcast gather up | `/say 大家集合` |
+| /私聊 Steve 你好 | /whisper steve hello | `/msg Steve 你好` |
+| /显示标题 欢迎 | /show title welcome | `/title @s title {"text":"欢迎"}` |
+| /显示副标题 第一局 | /show subtitle round one | `/title @s subtitle ...` |
+| /显示动作栏 你好 | /show it on the actionbar | `/title @s actionbar ...` |
+| /清掉标题 | /clear the title | `/title @s clear` |
+| /做个动作 挥手 | /do an emote waving | `/me 挥手` |
+| /发消息给 @a 集合 | /tellraw @a gather up | `/tellraw @a {"text":"集合"}` |
+
+### 队伍、标签和计分板 / Teams, tags and scoreboard
+
+| 你这么说 | Or say this | 实际执行 / Runs |
+| --- | --- | --- |
+| /给 Steve 加标签 vip | /add tag vip to steve | `/tag steve add vip` |
+| /移除标签 vip | /remove tag vip | `/tag @s remove vip` |
+| /查看标签 | /list my tags | `/tag @s list` |
+| /创建队伍 红队 | /create team red | `/team add red {"text":"红队"}` |
+| /加入队伍 红队 | /join team red | `/team join red @s` |
+| /退出队伍 | /leave my team | `/team leave @s` |
+| /创建计分板 击杀数 | /scoreboard create kills | 建一个名为「击杀数」的计分板，显示名还是中文 |
+| /显示计分板 击杀数 到侧边栏 | /show board kills on the sidebar | `/scoreboard objectives setdisplay sidebar ...` |
+| /设置计分板 击杀数 5 | /set my kills to 5 | `/scoreboard players set @s ... 5` |
+
+名字里只能是英文、数字、下划线（原版限制）；中文名字会自动换成稳定代号，中文显示名照旧保留。  
+Names must be ASCII (a vanilla rule); Chinese names get a stable id while the Chinese display name is kept.
+
+### 花样和高级 / Effects and advanced
+
+| 你这么说 | Or say this | 实际执行 / Runs |
+| --- | --- | --- |
+| /粒子 火焰 | /particle flame | `/particle minecraft:flame ~ ~ ~ 0 0 0 1 10` |
+| /在 10 64 10 放粒子 爱心 | /particle heart at 10 64 10 | 指定位置 / at that position |
+| /播放声音 升级 | /play sound levelup | `/playsound minecraft:entity.player.levelup master @s ~ ~ ~ 1 1` |
+| /世界边界 100 | /worldborder 100 | `/worldborder set 100` |
+| /查看世界边界 | /how big is the border | `/worldborder get` |
+| /世界边界 中心 0 0 | /worldborder center 0 0 | `/worldborder center 0 0` |
+| /攻击力 设置 20 | /attack damage set 20 | `/attribute @s minecraft:attack_damage base set 20` |
+| /骑上马 | /ride a horse | `/ride @s mount @e[type=horse,limit=1,sort=nearest]` |
+| /随机数 1 到 100 | /random 1 to 100 | `/random value 1..100` |
+| /给我所有成就 | /grant advancements | `/advancement grant @s everything` |
+| /创建boss栏 血量 | /create a boss bar | `/bossbar add zhcmd:bar {"text":"血量"}` |
+| /加载区块 0 0 | /keep chunk 0 0 loaded | `/forceload add 0 0` |
+| /世界出生点 0 64 0 | /world spawn 0 64 0 | `/setworldspawn 0 64 0` |
+| /默认模式 创造 | /default gamemode creative | `/defaultgamemode creative` |
+| /旁观 僵尸 | /spectate that zombie | `/spectate @e[type=zombie,limit=1,sort=nearest] @s` |
+| /冻结时间 | /freeze time | `/tick freeze` |
+| /时间流速 20 | /tick rate 20 | `/tick rate 20` |
+| /解锁所有配方 | /unlock all recipes | `/recipe give @s *` |
+| /去掉滤镜 | /clear the post effect | `/posteffect clear @s` |
+| /给 Steve 造成 5 点伤害 | /deal 5 damage to steve | `/damage steve 5` |
+| /挥下手 | /swing my hand | `/swing @s mainhand` |
+| /转向 90 0 | /turn to 90 0 | `/rotate @s 90 0` |
+| /把大家分散到 200 以内 | /spread everyone within 200 | `/spreadplayers ~ ~ 0 200 false @a` |
+| /停止声音 | /stop the sounds | `/stopsound @s` |
+| /秒表 创建 round1 | /stopwatch create round1 | `/stopwatch create round1` |
+| /把 Steve 踢出服务器 | /kick steve | `/kick steve 被踢出服务器` |
+| /关闭对话框 | /close the dialog | `/dialog clear @s` |
+| /主手换成钻石剑 | /put a diamond sword in my hand | `/item replace entity @s weapon.mainhand with minecraft:diamond_sword 1` |
+| /玩家列表 | /player list | `/list` |
+| /版本号 | /version | `/version` |
+| /路径点 | /waypoints | `/waypoint list` |
+
+这一版的规则：**翻译出来的每一条指令都拿游戏自己的指令树校验过**。校验不过的不会发出去，会直接告诉你「这个版本里没有这条指令」。  
+Every command the mod builds is checked against the game's own command tree; anything that does not parse is blocked with a clear message instead of being sent.
+
 ### 开关和设置 / Help and settings
 
 | 你这么说 | Or say this | 作用 / What it does |
@@ -191,8 +271,8 @@ feedback=false
 | 管理员（OP）：跟你自己手敲一模一样 | Operator: exactly like typing it yourself |
 | 单人游戏：没开作弊也一样不给用 | Singleplayer: cheats off means no permission, same as vanilla |
 
-判断方式跟原版一个逻辑：服务器只把你有权限的指令同步下来，模组照着这个表对。  
-The check is the same one vanilla uses: a server only syncs the commands you are allowed to run.
+判断方式跟原版一个逻辑：服务器只把你有权限的指令同步下来，模组照着这个表对。除此之外还会用同一张表校验语法：写得出来的才发，写不出来的当场拦下并说明原因。  
+The check is the same one vanilla uses: a server only syncs the commands you are allowed to run. The same table is also used for syntax: only commands that actually parse are sent, the rest are blocked with a reason.
 
 ## 作者 / Author
 

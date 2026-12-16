@@ -13,7 +13,8 @@
 		"issues": "https://github.com/ggggggg311/localized-commands/issues"
 	},
 	"license": "MIT",
-	"icon": "assets/localized_commands/icon.png",
+	"icon": "icon.png",
+	"logoFile": "icon.png",
 	"environment": "client",
 	"mixins": [
 		"localized_commands.mixins.json"

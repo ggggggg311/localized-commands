@@ -98,10 +98,17 @@ public final class ZhCommandClient implements ClientModInitializer {
 
 			List<String> commands = result.commandList();
 			for (String one : commands) {
-				if (!canUseCommand(one)) {
-					showLines(Msg.get("zhcmd.msg.no_permission"), ChatFormatting.RED);
-					return false;
+				SuggestionBox.CommandCheckResult check = checkCommand(one);
+				if (check == null || check == SuggestionBox.CommandCheckResult.NO_ISSUES) {
+					continue;
 				}
+				if (check == SuggestionBox.CommandCheckResult.PARSE_ERRORS) {
+					String key = commandExists(one) ? "zhcmd.msg.unsupported" : "zhcmd.msg.unknown_command";
+					showLines(Msg.get(key, "/" + one), ChatFormatting.RED);
+				} else {
+					showLines(Msg.get("zhcmd.msg.no_permission"), ChatFormatting.RED);
+				}
+				return false;
 			}
 			if (commands.size() > 1) {
 
@@ -178,25 +185,46 @@ public final class ZhCommandClient implements ClientModInitializer {
 		return result;
 	}
 
-	private static boolean canUseCommand(String command) {
+	private static SuggestionBox.CommandCheckResult checkCommand(String command) {
 		Minecraft client = Minecraft.getInstance();
 		if (client == null || client.player == null) {
-			return false;
+			return null;
 		}
 		ClientPacketListener connection = client.getConnection();
 		if (connection == null) {
-			return false;
+			return null;
 		}
 		SuggestionBox box = connection.commandSuggestions();
 		if (box == SuggestionBox.EMPTY) {
+			return null;
+		}
+		try {
+			SuggestionContext context = connection.getSuggestionsProvider();
+			return box.verifyCommand(command, context, context);
+		} catch (RuntimeException e) {
+			LOGGER.warn("command check failed, letting the server decide: /{}", command, e);
+			return null;
+		}
+	}
 
+	private static boolean commandExists(String command) {
+		Minecraft client = Minecraft.getInstance();
+		if (client == null || client.player == null) {
+			return true;
+		}
+		ClientPacketListener connection = client.getConnection();
+		if (connection == null) {
+			return true;
+		}
+		SuggestionBox box = connection.commandSuggestions();
+		if (box == SuggestionBox.EMPTY) {
 			return true;
 		}
 		try {
 			SuggestionContext context = connection.getSuggestionsProvider();
-			return box.verifyCommand(command, context, context) == SuggestionBox.CommandCheckResult.NO_ISSUES;
+			SuggestionBox.Result parsed = box.parse(command, context);
+			return parsed != null && parsed.parseResults().getContext().getNodes().size() > 1;
 		} catch (RuntimeException e) {
-			LOGGER.warn("permission check failed, letting the server decide: /{}", command, e);
 			return true;
 		}
 	}

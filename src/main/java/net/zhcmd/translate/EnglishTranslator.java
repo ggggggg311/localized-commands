@@ -505,7 +505,7 @@ public final class EnglishTranslator {
 
 	private Translation queryTime(Words w) {
 		if (w.containsPhrase("how many days") || w.containsPhrase("how long has it been")) {
-			return Translation.command("time query day");
+			return Translation.command("time query time");
 		}
 		if (w.containsPhrase("what time is it") || w.containsPhrase("whats the time")
 				|| w.containsPhrase("what is the time") || w.containsPhrase("is it day")
@@ -649,7 +649,7 @@ public final class EnglishTranslator {
 
 	private Translation dimension(Words w) {
 		boolean move = w.containsPhrase("go to") || w.containsPhrase("take me to")
-				|| w.containsPhrase("teleport me to") || w.containsPhrase("tp me to")
+				|| w.containsPhrase("teleport me to") || w.containsPhrase("teleport me to")
 				|| w.containsPhrase("enter") || w.containsPhrase("travel to")
 				|| w.containsPhrase("send me to") || w.containsPhrase("bring me to")
 				|| w.containsPhrase("back to") || w.containsPhrase("get me to");
@@ -1940,17 +1940,17 @@ public final class EnglishTranslator {
 		boolean add = w.containsPhrase("add") || w.containsPhrase("advance") || w.containsPhrase("skip");
 		String value = null;
 		if (w.containsPhrase("noon")) {
-			value = "noon";
+			value = "6000";
 		} else if (w.containsPhrase("midnight")) {
-			value = "midnight";
+			value = "18000";
 		} else if (w.containsPhrase("sunrise") || w.containsPhrase("morning")) {
-			value = "sunrise";
+			value = "23000";
 		} else if (w.containsPhrase("sunset") || w.containsPhrase("evening") || w.containsPhrase("dusk")) {
-			value = "sunset";
+			value = "12000";
 		} else if (w.containsPhrase("day") || w.containsPhrase("daytime")) {
-			value = "day";
+			value = "1000";
 		} else if (w.containsPhrase("night")) {
-			value = "night";
+			value = "13000";
 		}
 		boolean intent = w.containsPhrase("time") || w.containsPhrase("make it") || w.containsPhrase("set it")
 				|| w.containsPhrase("turn it") || w.containsPhrase("change it")
@@ -2013,7 +2013,7 @@ public final class EnglishTranslator {
 			return null;
 		}
 		String who = explicitTarget(w);
-		return Translation.command("gamemode " + mode + (who == null ? "" : " " + who));
+		return Translation.command("gamemode " + mode + " " + (who == null ? "@s" : who));
 	}
 
 	private Translation spawnpoint(Words w) {
@@ -2211,28 +2211,28 @@ public final class EnglishTranslator {
 			mover = null;
 		}
 		if (coords != null) {
-			return Translation.command("tp " + (mover == null ? "@s" : mover) + " " + coords);
+			return Translation.command("teleport " + (mover == null ? "@s" : mover) + " " + coords);
 		}
 		if (w.containsPhrase("here")) {
 			if (mover != null && !"@s".equals(mover)) {
-				return Translation.command("tp " + mover + " @s");
+				return Translation.command("teleport " + mover + " @s");
 			}
-			return Translation.command("tp @s @s");
+			return Translation.command("teleport @s @s");
 		}
 		if (dest != null && !"@s".equals(dest)) {
 			if (mover != null) {
-				return Translation.command("tp " + mover + " " + dest);
+				return Translation.command("teleport " + mover + " " + dest);
 			}
-			return Translation.command("tp @s " + dest);
+			return Translation.command("teleport @s " + dest);
 		}
 		if (dest != null) {
 			if (mover != null) {
-				return Translation.command("tp " + mover + " @s");
+				return Translation.command("teleport " + mover + " @s");
 			}
 			return Translation.fail(Msg.get("zhcmd.msg.ask_tp"));
 		}
 		if (mover != null) {
-			return Translation.command("tp @s " + mover);
+			return Translation.command("teleport @s " + mover);
 		}
 		return Translation.fail(Msg.get("zhcmd.msg.ask_tp"));
 	}

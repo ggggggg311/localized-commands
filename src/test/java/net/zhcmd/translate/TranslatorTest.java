@@ -94,31 +94,31 @@ class TranslatorTest {
 		assertEquals("kill @e[type=zombie,distance=..30]", run("把僵尸杀了"));
 		assertEquals("kill @e[type=zombie,distance=..30]", run("杀光僵尸"));
 		assertEquals("clear", run("清除背包"));
-		assertEquals("time set day", run("把时间调到白天"));
-		assertEquals("time set night", run("天黑了"));
+		assertEquals("time set 1000", run("把时间调到白天"));
+		assertEquals("time set 13000", run("天黑了"));
 		assertEquals("weather rain", run("下点雨吧"));
-		assertEquals("gamemode creative", run("切到创造"));
-		assertEquals("tp @s 100 64 100", run("我要去 100 64 100"));
-		assertEquals("tp steve @s", run("把 Steve 传到我这里"));
+		assertEquals("gamemode creative @s", run("切到创造"));
+		assertEquals("teleport @s 100 64 100", run("我要去 100 64 100"));
+		assertEquals("teleport steve @s", run("把 Steve 传到我这里"));
 	}
 
 	@Test
 	void teleports() {
-		assertEquals("tp @s steve", run("传送到Steve"));
-		assertEquals("tp @s steve", run("把我传送到Steve"));
-		assertEquals("tp steve @s", run("把Steve传送到我"));
-		assertEquals("tp @s 100 64 100", run("传送到100 64 100"));
-		assertEquals("tp @s 100 64 -200", run("把我传送到100 64 -200"));
-		assertEquals("tp steve @s", run("传送Steve到我"));
+		assertEquals("teleport @s steve", run("传送到Steve"));
+		assertEquals("teleport @s steve", run("把我传送到Steve"));
+		assertEquals("teleport steve @s", run("把Steve传送到我"));
+		assertEquals("teleport @s 100 64 100", run("传送到100 64 100"));
+		assertEquals("teleport @s 100 64 -200", run("把我传送到100 64 -200"));
+		assertEquals("teleport steve @s", run("传送Steve到我"));
 	}
 
 	@Test
 	void changesModeTimeAndWeather() {
-		assertEquals("gamemode creative", run("创造模式"));
-		assertEquals("gamemode survival", run("切换到生存模式"));
+		assertEquals("gamemode creative @s", run("创造模式"));
+		assertEquals("gamemode survival @s", run("切换到生存模式"));
 		assertEquals("gamemode creative @a", run("给所有人创造模式"));
-		assertEquals("time set day", run("时间 白天"));
-		assertEquals("time set noon", run("把时间设为正午"));
+		assertEquals("time set 1000", run("时间 白天"));
+		assertEquals("time set 6000", run("把时间设为正午"));
 		assertEquals("time add 1000", run("时间 加 1000"));
 		assertEquals("weather rain", run("下雨"));
 		assertEquals("weather thunder", run("天气 雷雨"));

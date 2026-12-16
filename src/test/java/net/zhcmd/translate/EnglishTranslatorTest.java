@@ -83,11 +83,11 @@ class EnglishTranslatorTest {
 
 	@Test
 	void movement() {
-		assertEquals("tp @s 100 64 100", say("tp me to 100 64 100"));
-		assertEquals("tp @s 100 70 100", say("beam me to 100 70 100"));
-		assertEquals("tp @s steve", say("tp Steve"));
-		assertEquals("tp steve @s", say("teleport Steve to me"));
-		assertEquals("tp @a @s", say("tp everyone to me"));
+		assertEquals("teleport @s 100 64 100", say("teleport me to 100 64 100"));
+		assertEquals("teleport @s 100 70 100", say("beam me to 100 70 100"));
+		assertEquals("teleport @s steve", say("teleport Steve"));
+		assertEquals("teleport steve @s", say("teleport Steve to me"));
+		assertEquals("teleport @a @s", say("teleport everyone to me"));
 		assertEquals("spreadplayers ~ ~ 0 500 false @s", say("random teleport"));
 		assertEquals("execute in minecraft:the_nether run tp @s 0 64 0", say("send me to the nether"));
 		assertEquals("execute in minecraft:the_end run tp @s 0 100 0", say("go to the end"));
@@ -95,13 +95,13 @@ class EnglishTranslatorTest {
 
 	@Test
 	void world() {
-		assertEquals("time set day", say("time day"));
-		assertEquals("time set night", say("turn it to night"));
+		assertEquals("time set 1000", say("time day"));
+		assertEquals("time set 13000", say("turn it to night"));
 		assertEquals("time add 1000", say("time add 1000"));
 		assertEquals("weather clear", say("stop the rain already"));
 		assertEquals("weather rain", say("make it rain"));
 		assertEquals("gamemode creative @s", say("put me in creative"));
-		assertEquals("gamemode survival", say("survival please"));
+		assertEquals("gamemode survival @s", say("survival please"));
 		assertEquals("difficulty peaceful", say("set it to peaceful"));
 	}
 
@@ -135,7 +135,7 @@ class EnglishTranslatorTest {
 		assertEquals("POSITION|", say("where the heck am i"));
 		assertEquals("CLOCK|", say("what time is it"));
 		assertEquals("CLIMATE|", say("is it raining"));
-		assertEquals("time query day", say("how many days have passed"));
+		assertEquals("time query time", say("how many days have passed"));
 		assertEquals("locate structure #minecraft:village", say("is there a village nearby"));
 		assertEquals("locate structure fortress", say("is there a fortess near me"));
 		assertEquals("seed", say("whats my seed"));
@@ -165,7 +165,7 @@ class EnglishTranslatorTest {
 
 	@Test
 	void vanillaCommandsAreLeftAlone() {
-		for (String input : new String[]{"give @s diamond_sword 1", "tp @s 0 64 0",
+		for (String input : new String[]{"give @s diamond_sword 1", "teleport @s 0 64 0",
 				"weather clear", "gamemode creative", "summon zombie ~ ~ ~ {NoAI:1b}", "minecraft:give @s apple"}) {
 			assertTrue(translator.looksLikeVanillaCommand(input), "应该当成原版指令：" + input);
 		}

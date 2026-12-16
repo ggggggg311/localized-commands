@@ -225,9 +225,11 @@ public final class Translator {
 	private static final long MAX_GIVE = 64;
 
 	private final NameIndex index;
+	private final VanillaCommands vanilla;
 
 	public Translator(NameIndex index) {
 		this.index = index;
+		this.vanilla = new VanillaCommands(index);
 	}
 
 	public Translation translate(String input, Predicate<String> itemExists) {
@@ -273,6 +275,11 @@ public final class Translator {
 		Translation around = aroundHint(norm);
 		if (around != null) {
 			return around;
+		}
+
+		Translation extra = vanilla.translate(norm, itemExists);
+		if (extra != null) {
+			return extra;
 		}
 
 		Translation set = equipmentSet(norm);
@@ -752,19 +759,19 @@ public final class Translator {
 				|| c.compact.contains("加");
 		String value = null;
 		if (c.compact.contains("正午") || c.compact.contains("中午")) {
-			value = "noon";
+			value = "6000";
 		} else if (c.compact.contains("午夜") || c.compact.contains("半夜")) {
-			value = "midnight";
+			value = "18000";
 		} else if (c.compact.contains("日出") || c.compact.contains("清晨") || c.compact.contains("早晨")
 				|| c.compact.contains("天亮")) {
-			value = "sunrise";
+			value = "23000";
 		} else if (c.compact.contains("日落") || c.compact.contains("黄昏") || c.compact.contains("傍晚")) {
-			value = "sunset";
+			value = "12000";
 		} else if (c.compact.contains("白天") || c.compact.contains("早上")) {
-			value = "day";
+			value = "1000";
 		} else if (c.compact.contains("夜晚") || c.compact.contains("晚上") || c.compact.contains("黑夜")
 				|| c.compact.contains("天黑")) {
-			value = "night";
+			value = "13000";
 		}
 		if (add) {
 			for (Num n : numbers(c)) {
@@ -802,7 +809,7 @@ public final class Translator {
 			return Translation.fail(Msg.get("zhcmd.msg.ask_gamemode"));
 		}
 		String extra = explicitTarget(c);
-		return Translation.command("gamemode " + mode + (extra == null ? "" : " " + extra));
+		return Translation.command("gamemode " + mode + " " + (extra == null ? "@s" : extra));
 	}
 
 	private Translation spawnpoint(Ctx c) {
@@ -1125,7 +1132,7 @@ public final class Translator {
 			if (who == null) {
 				who = "@s";
 			}
-			return Translation.command("tp " + who + " " + coords);
+			return Translation.command("teleport " + who + " " + coords);
 		}
 
 		String mover = null;
@@ -1145,7 +1152,7 @@ public final class Translator {
 			}
 			if (tailHit != null) {
 				String who = resolveSide(raw.substring(0, raw.length() - tailHit.length()));
-				return Translation.command("tp " + (who == null ? "@s" : who) + " @s");
+				return Translation.command("teleport " + (who == null ? "@s" : who) + " @s");
 			}
 			mover = resolveSide(raw);
 		} else if (split >= 0) {
@@ -1165,18 +1172,18 @@ public final class Translator {
 			if ("@s".equals(dest)) {
 				return homeOrAsk(c);
 			}
-			return Translation.command("tp @s " + dest);
+			return Translation.command("teleport @s " + dest);
 		}
 		if (dest == null) {
 			if ("@s".equals(mover)) {
 				return homeOrAsk(c);
 			}
-			return Translation.command("tp @s " + mover);
+			return Translation.command("teleport @s " + mover);
 		}
 		if (mover.equals(dest)) {
 			return Translation.fail(Msg.get("zhcmd.msg.tp_same"));
 		}
-		return Translation.command("tp " + mover + " " + dest);
+		return Translation.command("teleport " + mover + " " + dest);
 	}
 
 	private static String stripMoveVerb(String text) {

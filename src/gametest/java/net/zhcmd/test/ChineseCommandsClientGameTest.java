@@ -52,6 +52,11 @@ public class ChineseCommandsClientGameTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			sp.getConnection().waitForChunksRender();
 
+			context.computeOnClient(client -> {
+				TranslationCoverage.run();
+				return null;
+			});
+
 			send(context, "/本地化指令 反馈关", null);
 			expect(chatLog(context).stream().noneMatch(line -> line.contains("查看中文命令")),
 					"进入世界时不应该再显示中文提示");
